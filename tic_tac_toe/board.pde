@@ -1,4 +1,3 @@
-
 void playerTurn() {
 
   if (gameOver) {
@@ -71,7 +70,7 @@ void computerTurn() {
 
 boolean checkWinner(int player) {
 
-  // Check horizontal rows.
+
   for (int row = 0; row < 3; row++) {
 
     if (board[row][0] == player &&
@@ -81,7 +80,7 @@ boolean checkWinner(int player) {
     }
   }
 
-  // Check vertical columns.
+ 
   for (int col = 0; col < 3; col++) {
 
     if (board[0][col] == player &&
@@ -91,14 +90,14 @@ boolean checkWinner(int player) {
     }
   }
 
-  // Check the first diagonal.
+
   if (board[0][0] == player &&
       board[1][1] == player &&
       board[2][2] == player) {
     return true;
   }
 
-  // Check the second diagonal.
+  
   if (board[0][2] == player &&
       board[1][1] == player &&
       board[2][0] == player) {
@@ -121,3 +120,4 @@ boolean boardFull() {
 
   return true;
 }
+
