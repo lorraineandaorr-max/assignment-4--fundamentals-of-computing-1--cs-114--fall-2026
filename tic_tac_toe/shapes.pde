@@ -1,15 +1,16 @@
 
 void drawBoard() {
   stroke(0);
-  strokeWeight(3);
+  strokeWeight(BOARD_WEIGHT);
 
-  for (int i = 1; i < 3; i++) {
-
+  for (int i = 1; i < COLS; i++) {
     line(i * SQUARE_SIZE, 0,
-         i * SQUARE_SIZE, CANVAS_SIZE);
+      i * SQUARE_SIZE, CANVAS_SIZE);
+  }
 
+  for (int i = 1; i < ROWS; i++) {
     line(0, i * SQUARE_SIZE,
-         CANVAS_SIZE, i * SQUARE_SIZE);
+      CANVAS_SIZE, i * SQUARE_SIZE);
   }
 }
 
@@ -18,24 +19,26 @@ void drawX(int row, int col) {
   float y = row * SQUARE_SIZE;
 
   stroke(0);
-  strokeWeight(5);
+  strokeWeight(SHAPE_WEIGHT);
 
-  line(x + 30, y + 30,
-       x + SQUARE_SIZE - 30,
-       y + SQUARE_SIZE - 30);
+  line(x + SHAPE_PADDING, y + SHAPE_PADDING,
+    x + SQUARE_SIZE - SHAPE_PADDING,
+    y + SQUARE_SIZE - SHAPE_PADDING);
 
-  line(x + SQUARE_SIZE - 30, y + 30,
-       x + 30, y + SQUARE_SIZE - 30);
+  line(x + SQUARE_SIZE - SHAPE_PADDING,
+    y + SHAPE_PADDING,
+    x + SHAPE_PADDING,
+    y + SQUARE_SIZE - SHAPE_PADDING);
 }
 
 void drawO(int row, int col) {
   float x = col * SQUARE_SIZE + SQUARE_SIZE / 2;
   float y = row * SQUARE_SIZE + SQUARE_SIZE / 2;
+  float diameter = SQUARE_SIZE - 2 * SHAPE_PADDING;
 
   stroke(0);
-  strokeWeight(5);
+  strokeWeight(SHAPE_WEIGHT);
   noFill();
 
-  ellipse(x, y, SQUARE_SIZE - 60,
-                SQUARE_SIZE - 60);
+  ellipse(x, y, diameter, diameter);
 }
