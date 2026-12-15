@@ -1,12 +1,11 @@
 
-  
+int[][] board;
+boolean gameOver = false;
+
 void setup() {
   size(500, 500);
-  
 
-int[][] board = new int[ROWS][COLS];
-
-boolean gameOver = false;
+  board = new int[ROWS][COLS];
 
   computerTurn();
 
@@ -27,7 +26,6 @@ void draw() {
       if (board[row][col] == COMPUTER) {
         drawX(row, col);
       }
-
       else if (board[row][col] == PLAYER) {
         drawO(row, col);
       }
@@ -38,3 +36,8 @@ void draw() {
 void keyPressed() {
   playerTurn();
 }
+
+  
+
+
+
